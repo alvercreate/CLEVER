@@ -14,13 +14,15 @@
     <!-- НОВАЯ ШАПКА -->
     <header class="header">
         <div class="container header__container">
-            <a href="index.html" class="logo">Логотип</a>
+            <a href="index.html" class="logo">
+                <span>КЛЕ</span>ВЕР
+            </a>
             <nav class="nav">
                 <ul class="nav__list">
                     <li class="nav__item"><a href="index.html" class="nav__link">Главная</a></li>
-                    <li class="nav__item"><a href="program.html" class="nav__link">Я и моя программа</a></li>
-                    <li class="nav__item"><a href="photos.html" class="nav__link">Фото (Материалы)</a></li>
-                    <li class="nav__item"><a href="form.html" class="nav__link nav__link--active">Форма (Заказать)</a></li>
+                    <li class="nav__item"><a href="program.html" class="nav__link">Образование и опыт</a></li>
+                    <li class="nav__item"><a href="photos.html" class="nav__link">Материалы</a></li>
+                    <li class="nav__item"><a href="form.html" class="nav__link nav__link--active">Оставить отзыв</a></li>
                 </ul>
             </nav>
         </div>
@@ -28,24 +30,71 @@
 
     <!-- Основной контент -->
     <div class="container mt-5 mb-5">
-        <div class="bg-white p-4 rounded shadow-sm border mx-auto" style="max-width: 600px;">
-            <h2 class="text-center mb-4" style="color: #004d40; font-weight: bold;">Оставить отзыв</h2>
+        <div class="bg-white p-4 p-md-5 rounded shadow-sm border mx-auto" style="max-width: 700px;">
+            <h2 class="text-center mb-4" style="color: #004d40; font-weight: bold;">Форма обратной связи</h2>
 
-            <form action="https://www.google.com" id="UserEnter1" name="UserEnter1" target="_blank">
-                <input type="hidden" name="_subject" value="Отзыв о фото">
+            <!-- Форма отправки данных -->
+            <form action="https://www.google.com" method="GET" id="UserEnter1" name="UserEnter1" target="_blank">
+                <input type="hidden" name="q" value="search">
+                <input type="hidden" name="_subject" value="Отзыв о пособиях">
                 
+                <!-- 1. ФИО -->
                 <div class="mb-3">
                     <label for="fio" class="form-label fw-bold">ФИО</label>
                     <input type="text" class="form-control" id="fio" name="fio" placeholder="Иванов Иван Иванович" required>
                 </div>
-                
+
+                <!-- 2. Какое пособие приобрели (Чекбоксы) -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold d-block mb-2">Какое(-ие) пособие(-я) Вы приобрели:</label>
+                    <div class="d-flex flex-wrap gap-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="purchased" value="1" id="prod1">
+                            <label class="form-check-label" for="prod1">1</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="purchased" value="2" id="prod2">
+                            <label class="form-check-label" for="prod2">2</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="purchased" value="3" id="prod3">
+                            <label class="form-check-label" for="prod3">3</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="purchased" value="4" id="prod4">
+                            <label class="form-check-label" for="prod4">4</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="purchased" value="5" id="prod5">
+                            <label class="form-check-label" for="prod5">5</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="purchased" value="6" id="prod6">
+                            <label class="form-check-label" for="prod6">6</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Опыт покупки (Выпадающий список) -->
+                <div class="mb-3">
+                    <label for="experience" class="form-label fw-bold">Опыт покупки пособий в интернете:</label>
+                    <select class="form-select" id="experience" name="experience" required>
+                        <option value="" disabled selected>Выберите вариант...</option>
+                        <option value="never">Не покупал никогда</option>
+                        <option value="sometimes">Покупаю иногда</option>
+                        <option value="regularly">Покупаю регулярно</option>
+                    </select>
+                </div>
+
+                <!-- 4. Оценка (Число) -->
                 <div class="mb-3">
                     <label for="rating" class="form-label fw-bold">Оценка (1–10)</label>
                     <input type="number" class="form-control" id="rating" name="rating" min="1" max="10" value="5" required>
                 </div>
                 
-                <div class="mb-4">
-                    <label class="form-label fw-bold">Рекомендуете?</label>
+                <!-- 5. Рекомендуете (Радио-кнопки) -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold d-block mb-2">Рекомендуете?</label>
                     <div class="form-check">
                         <input class="form-check-input" type="radio" name="recommend" id="rec1" value="да" checked>
                         <label class="form-check-label" for="rec1">Да</label>
@@ -55,83 +104,52 @@
                         <label class="form-check-label" for="rec2">Нет</label>
                     </div>
                 </div>
+
+                <!-- 6. Дата отправки (Дата) -->
+                <div class="mb-3">
+                    <label for="user_date" class="form-label fw-bold">Дата отправки данных</label>
+                    <input type="date" class="form-control" id="user_date" name="user_date" required>
+                </div>
+
+                <!-- 7. Пожелания и отзывы (Текстовое поле) -->
+                <div class="mb-4">
+                    <label for="comment" class="form-label fw-bold">Пожелания и отзывы</label>
+                    <textarea class="form-control" id="comment" name="comment" rows="4" placeholder="Напишите ваши пожелания или подробный отзыв..."></textarea>
+                </div>
                 
-                <button type="submit" class="btn btn-dark w-100">Отправить</button>
+                <button type="submit" class="btn btn-dark w-100 py-2" style="font-size: 18px;">Отправить</button>
             </form>
         </div>
     </div>
 
-    <!-- НОВЫЙ ПОДВАЛ -->
     <footer class="footer">
         <div class="container">
-            
-            <!-- ВЕРХНЯЯ ЧАСТЬ -->
-            <div class="footer__top">
-                
-                <!-- Колонка 1 -->
-                <div class="footer__col footer__col--brand">
-                    <h3 class="footer__logo"><span>КЛЕ</span>ВЕР</h3>
-                    <p class="footer__desc">Рабочие листы и яркие пособия для работы с детьми с ТНР, ЗПР, РАС, УО (ИН).</p>
-                </div>
+            <div class="footer__inner">
 
-                <!-- Колонка 2 -->
-                <div class="footer__col">
-                    <h4 class="footer__title">Магазин</h4>
-                    <ul class="footer__list">
-                        <li><a href="https://vk.ru/torikawhite">Каталог</a></li>
-                        <li><a href="https://vk.ru/torikawhite">Подписки</a></li>
-                        <li><a href="https://vk.ru/torikawhite">Корзина</a></li>
-                    </ul>
-                </div>
-
-                <!-- Колонка 3 -->
-                <div class="footer__col">
-                    <h4 class="footer__title">Аккаунт</h4>
-                    <ul class="footer__list">
-                        <li><a href="https://vk.ru/torikawhite">Войти</a></li>
-                        <li><a href="https://vk.ru/torikawhite">Регистрация</a></li>
-                    </ul>
-                </div>
-
-                <!-- Колонка 4 -->
-                <div class="footer__col">
-                    <h4 class="footer__title">Правовые</h4>
-                    <ul class="footer__list">
-                        <li><a href="https://vk.ru/torikawhite">Оферта</a></li>
-                        <li><a href="https://vk.ru/torikawhite">Политика конфиденциальности</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <hr class="footer__divider">
-
-            <!-- НИЖНЯЯ ЧАСТЬ -->
-            <div class="footer__bottom">
-                
-                <!-- Реквизиты -->
-                <div class="footer__requisites">
-                    <p>Самозанятая Вавилова Виктория Игоревна · ИНН 000000000000</p>
+                <!-- Левая часть: контакты и реквизиты -->
+                <div class="footer__info">
+                    <p>Самозанятая Вавилова Виктория Игоревна · ИНН 290123215834</p>
                     <p>&copy; 2026 КЛЕВЕР. Все права защищены.</p>
-                </div>
-
-                <!-- Ссылки и соцсети -->
-                <div class="footer__links">
-                    <a href="https://vk.ru/torikawhite">Оферта</a>
-                    <a href="https://vk.ru/torikawhite">Конфиденциальность</a>
-                    
-                    <a href="https://vk.ru/torikawhite">
-                        <span class="footer__icon-mail">✉</span> pochta@gmail.ru
-                    </a>
-
-                    <div class="footer__socials">
-                        <a href="https://vk.ru/torikawhite">
-                            <span class="icon-max">M</span> MAX
+                    <div class="footer__contacts">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=Vikamaria%40mail.ru" target="_blank" rel="noopener noreferrer">
+                            ✉ Написать на почту
                         </a>
-                        <a href="https://vk.ru/torikawhite">
+                        <a href="https://vk.ru/torikawhite" target="_blank" rel="noopener noreferrer">
                             <span class="icon-vk">VK</span> ВКонтакте
                         </a>
                     </div>
                 </div>
+
+                <!-- Правая часть: название и описание -->
+                <div class="footer__brand">
+                    <h3 class="footer__logo">
+                        <span>КЛЕ</span>ВЕР
+                    </h3>
+                    <p class="footer__desc">
+                        Рабочие листы и пособия для работы с детьми с ТНР, ЗПР, РАС, УО (ИН).
+                    </p>
+                </div>
+
             </div>
         </div>
     </footer>

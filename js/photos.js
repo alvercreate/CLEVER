@@ -10,7 +10,8 @@ fetch("./data/photos.json")
           </div>
           
           <div class="product-info">
-            <p class="product-type">Название типа продукта</p>
+            <p class="product-type">${product.type}</p>
+            
             <h3 class="product-title">${product.title}</h3>
             <p class="product-desc">${product.description}</p>
             
@@ -18,13 +19,13 @@ fetch("./data/photos.json")
             
             <div class="product-action">
               <div class="product-cart-icon">
-                <img src="images/test.png" alt="Корзина" style="width: 40px; height: 40px; object-fit: contain;">
-                <span class="product-action-text">Добавить<br>в корзину:</span>
+                <img src="images/shop.png" alt="Корзина" style="width: 40px; height: 40px; object-fit: contain;">
+                <span class="product-action-text">Оценить<br>пособие:</span>
               </div>
               
               <div class="product-counter">
-                <!-- ИЗМЕНЕНО: value="0" и min="0" -->
-                <input class="product-count-input" type="number" name="quantity_${index}" value="0" min="0" max="99" readonly>
+                <!-- ИЗМЕНЕНО: Теперь max="10" -->
+                <input class="product-count-input" type="number" name="quantity_${index}" value="0" min="0" max="10" readonly>
                 
                 <!-- Кнопки управления -->
                 <div class="product-count-arrows">
@@ -48,8 +49,8 @@ function changeQuantity(button, delta) {
     let currentValue = parseInt(input.value);
     let newValue = currentValue + delta;
     
-    // ИЗМЕНЕНО: теперь проверяем от 0 до 99
-    if (newValue >= 0 && newValue <= 99) {
+    // ИЗМЕНЕНО: Ограничиваем выставление чисел от 0 до 10
+    if (newValue >= 0 && newValue <= 10) {
         input.value = newValue;
     }
 }

@@ -1,0 +1,65 @@
+@page { 
+	margin: 10mm;
+}
+@media print {
+@page {
+	margin: 10mm;
+}
+
+.b-person-data.b-person-data, .b-person-data.b-person-data.printable {
+	display: block;
+}
+
+.is-mobile,
+.js-mobile_menu_content_wrap,
+.footer,
+.header_body,
+.header .right,
+.fa-sidebar,
+.person-menu,
+.person-avatar.is-mobile
+.header .control_sitemap,
+.person-extra-social,
+.person-print.person-print,
+.b-person-data.publications,
+.b-person-data[tab-node="pubs"],
+.b-person-data[tab-node="press_links_news"],
+.b-person-data[tab-node="press_links_smi"],
+.b-person-data[tab-node="press_links_smi"] .tag-cloud,
+.b-person-data[tab-index="press_links_news"],
+.b-person-data[tab-index="press_links_smi"],
+.b-person-data[tab-index="press_links_smi"] .tag-cloud {
+	display:none;
+}
+
+.page {
+	background: #fff;
+}
+
+.grid {
+	margin: 0;
+}
+
+.main__inner {
+	margin-top: 0;
+}
+
+.header .control_home {
+	border: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+.header .control_home ins, .person-avatar, .file em, .file i, .with-icon:after {
+	-webkit-print-color-adjust:exact;
+}
+
+	.person-avatar {
+		background-repeat: no-repeat;
+		background-size: cover;
+		border-radius: 50%;
+	}
+
+	.person-list-hangover {color: #666;}
+}

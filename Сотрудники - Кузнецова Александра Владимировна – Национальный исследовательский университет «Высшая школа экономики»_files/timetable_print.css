@@ -1,0 +1,42 @@
+.right,
+.left,
+.footer,
+.header-board,
+#timetable-calendar-container,
+.controls-container,
+.timetable-current,
+.timetable__now {
+	display: none;
+}
+
+.header_dark_gradient, .timetable td, .page {
+	background: transparent;
+}
+
+.header_body {
+	margin-left: 4.8%;
+}
+
+.main .extra-left {
+	margin-left: 0;
+}
+.main h1 {
+	font-size: 1.2em;
+}
+
+.timetable {
+	border-spacing: 0;
+}
+
+.sheduleItem {
+	border-top: 1px solid #e0e0e0;
+}
+
+.timetable__item, .timetable__empty {
+	border: 1px solid #e0e0e0;
+	border-collapse: collapse;
+}
+
+.timetable__item {
+	border-top: none;
+}
