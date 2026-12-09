@@ -172,14 +172,14 @@ body {
 }
 
 .btn--black {
-    background-color: #004d40;
-    color: #fff;
-    border: 2px solid #004d40;
+    background-color: #004d40 !important;
+    color: #fff !important;
+    border: 2px solid #004d40 !important;
 }
 
 .btn--black:hover {
-    background-color: #003b2e;
-    border-color: #003b2e;
+    background-color: #003b2e !important;
+    border-color: #003b2e !important;
 }
 
 .btn--light {
@@ -779,4 +779,23 @@ body {
 }
 #program-description, #program-details {
     white-space: pre-line;
+}
+
+/* Абсолютная замена стилей для темно-зеленой кнопки */
+.btn--black {
+    background-color: #004d40 !important;
+    border-color: #004d40 !important;
+    color: #fff !important;
+    /* Переопределяем переменные Bootstrap 5 */
+    --bs-btn-bg: #004d40;
+    --bs-btn-border-color: #004d40;
+    --bs-btn-hover-bg: #003b2e;
+    --bs-btn-hover-border-color: #003b2e;
+    --bs-btn-active-bg: #003b2e;
+    --bs-btn-active-border-color: #003b2e;
+}
+
+.btn--black:hover {
+    background-color: #003b2e !important;
+    border-color: #003b2e !important;
 }
